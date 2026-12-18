@@ -1,0 +1,9 @@
+# Build outputs
+__pycache__/
+*.pyc
+output/
+runtime/cpp*/build/
+runtime/cpp*/prebuild/
+conversion/output/
+tools/bench/bsnn_bench
+.cache/

@@ -1,0 +1,98 @@
+# BSTNNX 8.3.1 compile config for model/c1200/vit_base_patch16_224-c1200/
+# Run from conversion/:  bstnnx_run --config configs/c1200/vit_base_patch16_224-c1200/classify.yaml
+# BSTNNX 8.3.1 main-flow config for ViT-B/16 (timm vit_base_patch16_224.augreg2_in21k_ft_in1k), C1200, PTQ.
+# Same settings as configs/a1000/vit_base_patch16_224-a1000/classify.yaml except device_engine, for
+# model/c1200/vit_base_patch16_224-c1200/ (compile log kept on the conversion server, not re-read here).
+# Inputs: the rewritten ONNX from optimize_vit_onnx.py (node names below refer to its fc2 split) and
+# ImageNet calibration JPEGs listed in calibration_list.txt. Run from this directory:
+#   bstnnx_run --config configs/a1000/vit_base_patch16_224-a1000/classify.yaml
+# Stage 1100 (hardware_testing_stage) is left out: it needs a reachable test board.
+DSP_int16_priority: true
+EDP_int16_priority: true
+GEMM_int16_priority: true
+auto_dal.dal_model: true
+calibration_method: minmax
+convert_add_to_edp: auto
+convert_layernorm_to_dsp: all
+convert_softmax_to_dsp: all
+device_engine: C1200
+edp_binary_initializer_int16: true
+enable_dsp_custom: false
+enable_static_dag: true
+inputs:
+- name: image
+  data_reader_method: image_folder_data_reader
+  input_data_set_path: ./calibration_images/vit_base_patch16_224
+  image_process_config:
+    mean:
+    - 128
+    - 128
+    - 128
+    scale:
+    - 0.0078125
+    - 0.0078125
+    - 0.0078125
+    source_image_format: RGB
+    target_image_format: RGB
+license_free: true
+model_name: vit
+model_path: ./assets/vit_base_patch16_224/vit_base_patch16_224_augreg2_in21k_ft_in1k_opt.onnx
+net_batch_size: 1
+no_convert_matmul_gemm_to_conv:
+#  fc2
+- /blocks/blocks.0/mlp/fc2/MatMul_split_0
+- /blocks/blocks.0/mlp/fc2/MatMul_split_1
+- /blocks/blocks.1/mlp/fc2/MatMul_split_0
+- /blocks/blocks.1/mlp/fc2/MatMul_split_1
+- /blocks/blocks.2/mlp/fc2/MatMul_split_0
+- /blocks/blocks.2/mlp/fc2/MatMul_split_1
+- /blocks/blocks.3/mlp/fc2/MatMul_split_0
+- /blocks/blocks.3/mlp/fc2/MatMul_split_1
+- /blocks/blocks.4/mlp/fc2/MatMul_split_0
+- /blocks/blocks.4/mlp/fc2/MatMul_split_1
+- /blocks/blocks.5/mlp/fc2/MatMul_split_0
+- /blocks/blocks.5/mlp/fc2/MatMul_split_1
+- /blocks/blocks.6/mlp/fc2/MatMul_split_0
+- /blocks/blocks.6/mlp/fc2/MatMul_split_1
+- /blocks/blocks.7/mlp/fc2/MatMul_split_0
+- /blocks/blocks.7/mlp/fc2/MatMul_split_1
+- /blocks/blocks.8/mlp/fc2/MatMul_split_0
+- /blocks/blocks.8/mlp/fc2/MatMul_split_1
+- /blocks/blocks.9/mlp/fc2/MatMul_split_0
+- /blocks/blocks.9/mlp/fc2/MatMul_split_1
+- /blocks/blocks.10/mlp/fc2/MatMul_split_0
+- /blocks/blocks.10/mlp/fc2/MatMul_split_1
+- /blocks/blocks.11/mlp/fc2/MatMul_split_0
+- /blocks/blocks.11/mlp/fc2/MatMul_split_1
+priority_range: 100-700, 1300, 1500
+quantization_method: weight_perchannel
+result_dir: ./output/vit_base_patch16_224
+resume_from_breakpoint: false
+save_output_level: 1
+size_limit: 100
+stage:
+- priority: 100
+  stage_name: pre_processing_stage
+- priority: 200
+  stage_name: graph_optimization_stage
+- priority: 250
+  stage_name: model_solidation_stage   
+- priority: 300
+  stage_name: quantization_stage
+- priority: 400
+  stage_name: graph_partition_stage
+- priority: 500
+  stage_name: section_binding_stage
+- priority: 600
+  stage_name: code_generation_stage
+- priority: 700
+  stage_name: code_compilation_stage
+- continue_after_error: true
+  priority: 1100
+  stage_name: hardware_testing_stage
+- eval_all_tensors: true
+  eval_size_limit: 1
+  priority: 1300
+  stage_name: quantization_evaluation_stage
+- priority: 1500
+  stage_name: userland_stage

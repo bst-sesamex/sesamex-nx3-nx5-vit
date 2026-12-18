@@ -1,0 +1,111 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-vit
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Model code and weights
+    source: huggingface/pytorch-image-models (timm)
+    url: https://github.com/huggingface/pytorch-image-models
+    license: Apache-2.0
+  - component: Training data
+    source: ImageNet-21k / ImageNet-1k (non-commercial research use)
+    url: https://image-net.org/download
+    license: Non-commercial research
+conversion_inputs:
+  included:
+  - path: conversion/assets/vit_base_patch16_224/model.safetensors
+    size: 346284714
+    sha256: 32aa17d6e17b43500f531d5f6dc9bc93e56ed8841b8a75682e1bb295d722405b
+  - path: conversion/assets/vit_base_patch16_224/vit_base_patch16_224_augreg2_in21k_ft_in1k_opt.onnx
+    size: 346381953
+    sha256: c9f64bebcb028057ddd75af1e65905712fa316041aea269ce686d0c941ad332c
+  not_included: []
+tasks:
+  classify:
+  - vit_base_patch16_224
+models:
+  vit_base_patch16_224:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: vit_base_patch16_224-a1000
+          stage: null
+          path: model/a1000/vit_base_patch16_224-a1000
+          config: conversion/configs/a1000/vit_base_patch16_224-a1000/classify.yaml
+          benchmark: benchmarks/a1000/vit_base_patch16_224-a1000/classify.md
+          model_uid: 2593176195
+          inputs:
+          - name: image
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 121667301
+          files:
+            vit.ModelGraph.bin: 2d9b2d14b2fed19e4507eaedbdfab58bd639ae1810250abde99a1144da97138f
+            vit.ModelGraph.bin.txt: ac474f07169856a34c57558e68c8139aa7cd299698a50ed2a471962eb0ad1a8a
+            vit.meta: e3ae45a3532d2d4bfc0a09b879af202f18e652a8195d8aa2a4f03875877f7f95
+            vit.sdag.bin: 4aa0195dffe5619b36f4794a3895fcb854d18c991f468b567d59b5546f01588d
+            weights.bin: f7983cd585104cb44b6befa211ea5834d9217cf2d45d775ff517e193d0b78d3f
+          board_status: supported
+      c1200:
+        parts:
+        - package: vit_base_patch16_224-c1200
+          stage: null
+          path: model/c1200/vit_base_patch16_224-c1200
+          config: conversion/configs/c1200/vit_base_patch16_224-c1200/classify.yaml
+          benchmark: benchmarks/c1200/vit_base_patch16_224-c1200/classify.md
+          model_uid: 1030806719
+          inputs:
+          - name: image
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 120447218
+          files:
+            vit.ModelGraph.bin: 110baa57e1bae10eebe37a748a49cb4672529b4deb91926d3a6009f135af66d2
+            vit.ModelGraph.bin.txt: 079b6dfcfaf665206128b7c2f89f4f9e8dded3b78d207184c66975745597a8b2
+            vit.meta: 768ae19435717d5c70758a60a98aaa2528a0c96ac71f4caf10632789d3cbb15b
+            vit.sdag.bin: 5cab08733cc9a79f8255644ea4afc9d43f3c21ea59e29bb10b6c47a4c91a53ab
+            weights.bin: 39c11f1d4246e92ede27c31553a432268a793c976ff769a8b5708f8fbfd0c9a4
+          board_status: supported

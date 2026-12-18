@@ -1,0 +1,4 @@
+conversion/assets/vit_base_patch16_224/model.safetensors filter=lfs diff=lfs merge=lfs -text
+conversion/assets/vit_base_patch16_224/vit_base_patch16_224_augreg2_in21k_ft_in1k_opt.onnx filter=lfs diff=lfs merge=lfs -text
+model/a1000/vit_base_patch16_224-a1000/weights.bin filter=lfs diff=lfs merge=lfs -text
+model/c1200/vit_base_patch16_224-c1200/weights.bin filter=lfs diff=lfs merge=lfs -text
