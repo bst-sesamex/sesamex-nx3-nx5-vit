@@ -2,9 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # ViT
 
-Target platforms are NX-3 (Kalos board, A1000 chip) and NX-5 (Aura board, C1200 chip).
+Supported platforms: **NX-3000-D008-M** and **NX-5000-D016-M**.
 
-ImageNet-1k image classification with ViT-B/16 (`vit_base_patch16_224.augreg2_in21k_ft_in1k`). The models are compiled with BSTNNX 8.3.1 for Black Sesame NX-3 (A1000) and NX-5 (C1200); this repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
+ImageNet-1k image classification with ViT-B/16 (`vit_base_patch16_224.augreg2_in21k_ft_in1k`). The models are compiled with BSTNNX 8.3.1 for both platforms. This repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
 
 ## Overview
 
@@ -27,7 +27,7 @@ Training code is not part of this repository.
 
 ## Supported models
 
-| Model | Task | Input | Parts | NX-3 (A1000) equivalent FPS | NX-5 (C1200) equivalent FPS |
+| Model | Task | Input | Parts | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `vit_base_patch16_224` | Image classification | 1x3x224x224 | 1 | [9.87](benchmarks/a1000/vit_base_patch16_224-a1000/classify.md) | [14.50](benchmarks/c1200/vit_base_patch16_224-c1200/classify.md) |
 
@@ -35,7 +35,7 @@ Each package runs with random inputs and batch size 1. After one warm-up, a mono
 
 ## Accuracy
 
-| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3 (A1000) INT8 | NX-5 (C1200) INT8 |
+| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3000-D008-M (INT8) | NX-5000-D016-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `vit_base_patch16_224` | ImageNet-1k val (100 images) | Top-1 / Top-5 (%) | 82.0 / 94.0 | 82.0 / 94.0 | 81.0 / 95.0 |
 
@@ -43,10 +43,10 @@ INT8 results are measured on the boards; the FP32 reference runs the float ONNX 
 
 ## Model packages
 
-| Chip | Model | Package directories (execution order) | Size | Config | Report |
+| Platform | Model | Package directories (execution order) | Size | Config | Report |
 |-|-|-|-:|-|-|
-| A1000 | `vit_base_patch16_224` | `vit_base_patch16_224-a1000` | 116.0 MiB | [1](conversion/configs/a1000/vit_base_patch16_224-a1000/classify.yaml) | [1](benchmarks/a1000/vit_base_patch16_224-a1000/classify.md) |
-| C1200 | `vit_base_patch16_224` | `vit_base_patch16_224-c1200` | 114.9 MiB | [1](conversion/configs/c1200/vit_base_patch16_224-c1200/classify.yaml) | [1](benchmarks/c1200/vit_base_patch16_224-c1200/classify.md) |
+| NX-3000-D008-M | `vit_base_patch16_224` | `vit_base_patch16_224-a1000` | 116.0 MiB | [1](conversion/configs/a1000/vit_base_patch16_224-a1000/classify.yaml) | [1](benchmarks/a1000/vit_base_patch16_224-a1000/classify.md) |
+| NX-5000-D016-M | `vit_base_patch16_224` | `vit_base_patch16_224-c1200` | 114.9 MiB | [1](conversion/configs/c1200/vit_base_patch16_224-c1200/classify.yaml) | [1](benchmarks/c1200/vit_base_patch16_224-c1200/classify.md) |
 
 The model packages are stored in this repository under `model/<chip>/<package>/` and can be used on the board right after cloning. Run `sh tools/verify.sh --chip <chip> <model>` to check every file against the SHA256 in `manifest.yaml`.
 
@@ -78,7 +78,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# On the board, from the repository root (use --chip a1000 on NX-3)
+# On the board, from the repository root (use --chip a1000 on NX-3000-D008-M)
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 vit_base_patch16_224
 sh tools/run.sh vit_base_patch16_224 --chip c1200

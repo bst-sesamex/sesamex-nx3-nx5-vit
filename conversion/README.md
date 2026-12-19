@@ -32,10 +32,10 @@ Paths in the scripts and configs are relative to `conversion/`; the export scrip
 
 ## Configs
 
-| Chip | Package | Config | Float model (`model_path`) | Shipped | Calibration input |
+| Platform | Package | Config | Float model (`model_path`) | Shipped | Calibration input |
 |-|-|-|-|-|-|
-| A1000 | `vit_base_patch16_224-a1000` | [configs/a1000/vit_base_patch16_224-a1000/classify.yaml](configs/a1000/vit_base_patch16_224-a1000/classify.yaml) | `./assets/vit_base_patch16_224/vit_base_patch16_224_augreg2_in21k_ft_in1k_opt.onnx` | yes | images `./calibration_images/vit_base_patch16_224` |
-| C1200 | `vit_base_patch16_224-c1200` | [configs/c1200/vit_base_patch16_224-c1200/classify.yaml](configs/c1200/vit_base_patch16_224-c1200/classify.yaml) | `./assets/vit_base_patch16_224/vit_base_patch16_224_augreg2_in21k_ft_in1k_opt.onnx` | yes | images `./calibration_images/vit_base_patch16_224` |
+| NX-3000-D008-M | `vit_base_patch16_224-a1000` | [configs/a1000/vit_base_patch16_224-a1000/classify.yaml](configs/a1000/vit_base_patch16_224-a1000/classify.yaml) | `./assets/vit_base_patch16_224/vit_base_patch16_224_augreg2_in21k_ft_in1k_opt.onnx` | yes | images `./calibration_images/vit_base_patch16_224` |
+| NX-5000-D016-M | `vit_base_patch16_224-c1200` | [configs/c1200/vit_base_patch16_224-c1200/classify.yaml](configs/c1200/vit_base_patch16_224-c1200/classify.yaml) | `./assets/vit_base_patch16_224/vit_base_patch16_224_augreg2_in21k_ft_in1k_opt.onnx` | yes | images `./calibration_images/vit_base_patch16_224` |
 
 ## Input format
 

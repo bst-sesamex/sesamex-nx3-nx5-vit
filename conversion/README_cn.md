@@ -32,10 +32,10 @@ bstnnx_run --config configs/c1200/vit_base_patch16_224-c1200/classify.yaml
 
 ## 编译配置
 
-| 芯片 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
+| 平台 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
 |-|-|-|-|-|-|
-| A1000 | `vit_base_patch16_224-a1000` | [configs/a1000/vit_base_patch16_224-a1000/classify.yaml](configs/a1000/vit_base_patch16_224-a1000/classify.yaml) | `./assets/vit_base_patch16_224/vit_base_patch16_224_augreg2_in21k_ft_in1k_opt.onnx` | 是 | 图像 `./calibration_images/vit_base_patch16_224` |
-| C1200 | `vit_base_patch16_224-c1200` | [configs/c1200/vit_base_patch16_224-c1200/classify.yaml](configs/c1200/vit_base_patch16_224-c1200/classify.yaml) | `./assets/vit_base_patch16_224/vit_base_patch16_224_augreg2_in21k_ft_in1k_opt.onnx` | 是 | 图像 `./calibration_images/vit_base_patch16_224` |
+| NX-3000-D008-M | `vit_base_patch16_224-a1000` | [configs/a1000/vit_base_patch16_224-a1000/classify.yaml](configs/a1000/vit_base_patch16_224-a1000/classify.yaml) | `./assets/vit_base_patch16_224/vit_base_patch16_224_augreg2_in21k_ft_in1k_opt.onnx` | 是 | 图像 `./calibration_images/vit_base_patch16_224` |
+| NX-5000-D016-M | `vit_base_patch16_224-c1200` | [configs/c1200/vit_base_patch16_224-c1200/classify.yaml](configs/c1200/vit_base_patch16_224-c1200/classify.yaml) | `./assets/vit_base_patch16_224/vit_base_patch16_224_augreg2_in21k_ft_in1k_opt.onnx` | 是 | 图像 `./calibration_images/vit_base_patch16_224` |
 
 ## 输入格式
 
